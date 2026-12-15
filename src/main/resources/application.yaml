@@ -10,21 +10,28 @@ spring:
       max-file-size: 50MB
       max-request-size: 50MB
   ai:
+    model:
+      chat: openai
+      embedding: openai
+      audio:
+        transcription: none
     openai:
       api-key: ${AI_API_KEY}
-      audio:
-        transcription:
-          model: whisper-1
+      base-url: https://api.apinex.bond
       chat:
-        model: gpt-4o-mini
-        temperature: 0.4
-      embedding:
         options:
-          model: text-embedding-3-small
+          model: free/gpt-6-luna
+          temperature: 0.0
+      embedding:
+        base-url: https://generativelanguage.googleapis.com/v1beta/openai
+        api-key: ${EMBEDDING_API_KEY}
+        embeddings-path: /embeddings
+        options:
+          model: text-embedding-004
     vectorstore:
       pgvector:
         index-type: HNSW
-        dimension: 1536
+        dimension: 768
         distance-type: COSINE_DISTANCE
         initialize-schema: true
     chat:
@@ -35,13 +42,13 @@ spring:
             table-name: chat_memory
   datasource:
     # url: jdbc:postgresql://${PGHOST_PRIVATE}:${PGPORT_PRIVATE}/${PGDATABASE}
-    
+
     # # ⚡ EXPLICITLY SET CREDENTIALS
     # username: ${PGUSER}
     # password: ${PGPASSWORD}
     # driver-class-name: org.postgresql.Driver
 
-  
+
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
     password: ${SPRING_DATASOURCE_PASSWORD}
@@ -69,4 +76,3 @@ app:
   recruiter-secret: ${RECRUITER_SECRET} # Uses env var, or defaults to hardcoded if missing
   cors:
     allowed-origins: ${FRONTEND_URL} # Connects to your React app
-
