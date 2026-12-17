@@ -29,23 +29,24 @@ spring:
           model: free/gpt-6-luna
           temperature: 0.0
 
-      audio:
-        transcription:
-          model: whisper-1
-
       embedding:
         base-url: https://generativelanguage.googleapis.com/v1beta/openai
         api-key: ${EMBEDDING_API_KEY}
         embeddings-path: /embeddings
         options:
           model: gemini-embedding-001
+          dimensions: 1536
 
-    vectorstore:
-      pgvector:
-        index-type: HNSW
-        dimension: 768
-        distance-type: COSINE_DISTANCE
-        initialize-schema: true
+      audio:
+        transcription:
+          model: whisper-1
+
+      vectorstore:
+        pgvector:
+          index-type: HNSW
+          dimension: 1536
+          distance-type: COSINE_DISTANCE
+          initialize-schema: true
 
     chat:
       memory:
@@ -67,7 +68,7 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        format-sql: true
+        format_sql: true
 
 logging:
   level:
