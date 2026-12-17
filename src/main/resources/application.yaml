@@ -38,7 +38,7 @@ spring:
         api-key: ${EMBEDDING_API_KEY}
         embeddings-path: /embeddings
         options:
-          model: text-embedding-004
+          model: gemini-embedding-001
 
     vectorstore:
       pgvector:
